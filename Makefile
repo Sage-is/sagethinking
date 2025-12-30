@@ -1,0 +1,57 @@
+.PHONY: install test build clean publish help check-version
+
+help:
+	@echo "Available commands:"
+	@echo "  make install  - Install dependencies and set up venv"
+	@echo "  make test     - Run verification examples"
+	@echo "  make build    - Build the package (sdist and wheel)"
+	@echo "  make clean    - Clean up build artifacts"
+	@echo "  make publish  - Publish to PyPI (requires token)"
+
+install:
+	uv sync
+
+test:
+	uv run --with . examples/demo_basic.py
+	uv run --with . examples/demo_journey.py
+
+build: clean
+	uv build
+
+clean:
+	rm -rf dist/
+	rm -rf build/
+	rm -rf *.egg-info
+
+minor_release:
+	# Start a minor release with incremented minor version
+	git flow release start $$(git tag --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1"."$$2+1".0"}') && echo "or use 'make release_finish' to finish the release"
+
+patch_release:
+	# Start a patch release with incremented patch version
+	git flow release start $$(git tag --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1"."$$2"."$$3+1}') && echo "or use 'make release_finish' to finish the release"
+
+major_release:
+	# Start a major release with incremented major version
+	git flow release start $$(git tag --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1+1".0.0"}') && echo "or use 'make release_finish' to finish the release"
+
+hotfix:
+	# Start a hotfix with incremented n.n.n.n version (incrementing the fourth number)
+	git flow hotfix start $$(git tag --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1"."$$2"."$$3"."$$4+1}') && echo "or use 'make hotfix_finish' to finish the hotfix"
+
+release_finish:
+	git flow release finish "$$(git branch --show-current | sed 's/release\///')" && git push origin develop && git push origin master && git push --tags && git checkout develop
+
+hotfix_finish:
+	git flow hotfix finish "$$(git branch --show-current | sed 's/hotfix\///')" && git push origin develop && git push origin master && git push --tags && git checkout master
+
+things_clean:
+	git clean --exclude=!.env -Xdf
+
+check-version:
+	@echo "Checking if version is updated..."
+	@# Add logic here to check git tags vs current version if desired in future
+
+publish: build check-version
+	@echo "Publishing to PyPI..."
+	uv publish

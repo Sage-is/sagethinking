@@ -53,7 +53,7 @@ def calculate_growth(initial_value: str, rate: str, years: str):
 
 ## 4. Usage Guide: Creating Your First Sage Agent
 
-This example demonstrates how to instantiate a **Sage Agent**, equip it with **Abilities**, and guide it through a **Sequence** while maintaining **Lore**.
+This example demonstrates how to instantiate a **Sage Agent**, equip them with **Abilities**, and guide them through a **Sequence** while maintaining **Lore**.
 
 ### Prerequisites
 
@@ -161,3 +161,30 @@ We chose the Apache 2.0 license to ensure **Sagethinking** is a reliable standar
 ## References
 
 [1] ArXiv. (2025). *Natural Language Tools (NLT): Improving Tool-Call Accuracy and Efficiency in Large Language Models*. [https://arxiv.org/abs/2510.14453](https://arxiv.org/abs/2510.14453)
+
+## 6. Development & Contributing
+
+### Setup
+We use `uv` for dependency management and `make` for automation. We also recommend `pyenv` for managing Python versions (this project uses Python 3.12).
+
+1.  **Install dependencies**:
+    ```bash
+    make install
+    ```
+    This will set up a virtual environment and install all necessary packages.
+
+2.  **Run Examples**:
+    ```bash
+    make test
+    ```
+
+### Workflow with `pyenv` + `uv`
+This project includes a `.python-version` file (set to 3.12).
+*   If you use `pyenv`, it will automatically select the correct Python version.
+*   `uv` will automatically respect this file and use the corresponding Python version for the project environment.
+
+### Publishing
+To publish a new version to PyPI, please refer to [PUBLISHING.md](PUBLISHING.md).
+    ```bash
+    make publish
+    ```
