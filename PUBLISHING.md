@@ -39,7 +39,7 @@ make release_finish
 ```
 
 ### 4. Publish to PyPI
-Now that you are back on `master` with a clean state and version tag:
+The `release_finish` command automatically checks out `master`. Now, with a clean state and version tag:
 
 ```bash
 make publish

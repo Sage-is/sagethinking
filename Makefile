@@ -40,7 +40,7 @@ hotfix:
 	git flow hotfix start $$(git tag --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1"."$$2"."$$3"."$$4+1}') && echo "or use 'make hotfix_finish' to finish the hotfix"
 
 release_finish:
-	git flow release finish "$$(git branch --show-current | sed 's/release\///')" && git push origin develop && git push origin master && git push --tags && git checkout develop
+	git flow release finish "$$(git branch --show-current | sed 's/release\///')" && git push origin develop && git push origin master && git push --tags && git checkout master
 
 hotfix_finish:
 	git flow hotfix finish "$$(git branch --show-current | sed 's/hotfix\///')" && git push origin develop && git push origin master && git push --tags && git checkout master
@@ -49,8 +49,15 @@ things_clean:
 	git clean --exclude=!.env -Xdf
 
 check-version:
-	@echo "Checking if version is updated..."
-	@# Add logic here to check git tags vs current version if desired in future
+	@echo "Checking version consistency..."
+	@PROJECT_VERSION=$$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml); \
+	GIT_TAG=$$(git describe --tags --abbrev=0 | sed 's/^v//'); \
+	if [ "$$PROJECT_VERSION" != "$$GIT_TAG" ]; then \
+		echo "Warning: pyproject.toml version ($$PROJECT_VERSION) does not match latest git tag ($$GIT_TAG)."; \
+		echo "Proceeding, but ensure this is intended."; \
+	else \
+		echo "Version verified: $$PROJECT_VERSION matches tag v$$GIT_TAG"; \
+	fi
 
 check_clean:
 	@if [ -n "$$(git status --porcelain)" ]; then \

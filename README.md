@@ -1,5 +1,7 @@
 # Sagethinking: A Sage and Healthy Alternative to AI Chaining
 
+**Version:** 0.1.0
+
 **Author:** Sage.is Thinking Team (https://sage.is/sage-thinking)
 **Date:** December 30, 2025
 
