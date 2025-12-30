@@ -5,15 +5,15 @@
 
 ## 1. The Philosophy of Sage Thinking
 
-Sagethinking is a library founded on the principle that **language matters**, especially in the design of Large Language Model (LLM) applications. We reject the mechanistic and potentially oppressive terminology of "chains," "agents," and "tools" in favor of a lexicon that promotes wisdom, collaboration, and natural intelligence.
+Sage thinking is a library founded on the principle that **language matters**, especially in the design of Large Language Model (LLM) applications. We reject the mechanistic and oppressive terminology of "chaining" "agents" and "tools" in favor of a lexicon that promotes wisdom, collaboration, and natural intelligence.
 
-Sagethinking aims to facilitate the rapid creation of **Sage Agents** that plan and organize their thought processes through **Sequences**, making **sage designs and decisions**. This approach reframes the interaction with AI from one of binding and control to one of guidance and cultivation.
+Sage thinking aims to facilitate the rapid creation of **Sage Agents** that plan and organize their thought processes through **Sequences**, making **sage designs and decisions**. This approach reframes the interaction with AI from one of binding and control to one of guidance and cultivation.
 
-## 2. Core Components: From Chains to Cultivation
+## 2. Core Components: From Chaining to Cultivation
 
-The Sagethinking library replaces the core metaphors of traditional LLM frameworks with terms that reflect a more organic and wise approach to problem-solving.
+The Sage thinking library replaces the core metaphors of traditional LLM frameworks with terms that reflect a more organic and wise approach to problem-solving.
 
-| Traditional Terminology | Sagethinking Terminology | Description |
+| Traditional Terminology | Sage Thinking Terminology | Description |
 | :--- | :--- | :--- |
 | **Agent** | **Sage Agent** | The central intelligence that orchestrates the thinking process. A wise guide, not a mere executor. |
 | **Chain** | **Sequence** | A structured, multi-step flow of thinking or a path to a solution. A journey, not a rigid link. |
@@ -143,6 +143,20 @@ Sage's Response:
 Starting from 100 units of inner peace and growing at 10% each year, in 5 years you will reach approximately 161.05 units. This means your inner peace will have increased by about 61.05 units, reflecting a significant deepening of tranquility and well-being through steady practice and growth. May this steady ascent inspire you to continue nurturing your inner calm daily.
 --- End of Reflection ---
 ```
+
+## 5. Licensing and Patents
+
+This project is licensed under the **Apache License, Version 2.0**.
+
+### Why Apache 2.0?
+We chose the Apache 2.0 license to ensure **Sagethinking** is a reliable standard for both open-source collaboration and commercial application. It provides legal clarity and safety that simple "permissive" licenses often lack.
+
+*   **Seamless Integration**: You can use `sagethinking` in your open source (MIT, GPL, AGPL) projects OR in proprietary commercial software without being forced to open-source your own code.
+*   **Patent Protection**: Unlike the MIT license, Apache 2.0 includes an explicit patent grant. This means that contributors to this project grant you a patent license to use their contributions. This protects you and your organization from patent litigation from contributors.
+
+### Compatibility
+*   **GPL/AGPL Compatible**: You can safely use this library in projects licensed under GPL v3 or AGPL v3.
+*   **Commercial Friendly**: You can build closed-source commercial agents and applications on top of this library.
 
 ## References
 
