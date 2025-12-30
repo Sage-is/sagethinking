@@ -1,5 +1,6 @@
-from openai import OpenAI
 import os
+import httpx
+from typing import Optional
 
 class LLM:
     """
@@ -7,16 +8,47 @@ class LLM:
     in the Sagethinking framework—a source of knowledge and linguistic intuition
     where the Sage connects an inference from the Logos or LLM.
     """
-    def __init__(self, model: str = "gpt-4o"):
-        self.client = OpenAI()
-        self.model = model
+    def __init__(
+        self, 
+        model: Optional[str] = None,
+        base_url: Optional[str] = None,
+        api_key: Optional[str] = None
+    ):
+        # 1. Resolve Configuration
+        self.api_key = api_key or os.getenv("SAGETHINKING_API_KEY") or os.getenv("OPENAI_API_KEY")
+        self.base_url = base_url or os.getenv("SAGETHINKING_BASE_URL") or "https://api.openai.com/v1"
+        self.model = model or os.getenv("SAGETHINKING_MODEL") or "gpt-4o"
 
     def generate(self, system_prompt: str, user_input: str) -> str:
-        response = self.client.chat.completions.create(
-            model=self.model,
-            messages=[
+        headers = {
+            "Content-Type": "application/json"
+        }
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        
+        # Basic chat completion payload
+        payload = {
+            "model": self.model,
+            "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_input}
             ]
-        )
-        return response.choices[0].message.content
+        }
+        
+        # Ensure URL is correct. We assume base_url points to the API root causing the v1/chat/completions to be appended.
+        # Common convention: 
+        # OpenAI: https://api.openai.com/v1
+        # Ollama: http://localhost:11434/v1
+        target_url = f"{self.base_url.rstrip('/')}/chat/completions"
+
+        try:
+            with httpx.Client(timeout=60.0) as client:
+                response = client.post(target_url, json=payload, headers=headers)
+                response.raise_for_status()
+                data = response.json()
+                return data["choices"][0]["message"]["content"]
+                
+        except httpx.HTTPStatusError as e:
+            return f"Error connecting to Logos (HTTP {e.response.status_code}): {e.response.text}"
+        except Exception as e:
+            return f"Error connecting to Logos: {str(e)}"
