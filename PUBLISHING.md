@@ -10,10 +10,13 @@ We follow the **Git-Flow** branching model. This repository contains helper comm
 ## Release Workflow
 
 ### 1. Start a Release
-Decide on the type of release (patch, minor, or major) and run the corresponding command. This will:
-1.  Check the latest git tag.
-2.  Increment the version.
-3.  Create a new `release/vX.Y.Z` branch.
+Decide on the type of release (patch, minor, or major) and run the corresponding command.
+
+**What happens automatically:**
+1.  Latest version is detected.
+2.  New version is calculated.
+3.  `pyproject.toml` and `README.md` are **automatically updated**.
+4.  A new release branch is created and changes are **committed**.
 
 ```bash
 # Choose one:
@@ -22,30 +25,34 @@ make minor_release   # v0.1.0 -> v0.2.0
 make major_release   # v0.1.0 -> v1.0.0
 ```
 
-### 2. Prepare the Release
-You are now on the release branch.
-1.  **Update `pyproject.toml`**: Manually update the `version` string to match the release branch version.
-2.  **Commit**: Commit the version bump.
-    ```bash
-    git add pyproject.toml
-    git commit -m "Bump version to X.Y.Z"
-    ```
+### 2. Verify
+You are now on the release branch with the version already bumped.
+Simply review the changes:
+```bash
+git diff HEAD~1
+```
 
 ### 3. Finish the Release
-Run the finish target to merge changes into `master` and `develop`, and create the git tag.
+Run the finish target to merge changes into `master` and `develop`, and create and push the git tag. This will also return you to the `develop` branch to continue working :D
 
 ```bash
 make release_finish
 ```
 
 ### 4. Publish to PyPI
-The `release_finish` command automatically checks out `master`. Now, with a clean state and version tag:
+The `release_finish` command automatically checks out `develop` to keep your workspace ready for new work.
+
+To publish, you must briefly switch to `master` (our production state), publish, and return to `develop`.
+
+#TODO automatically publish from release_finish and hotfix_finish. This will require refactoring the Makefile's release_finish and hotfix_finish targets.
 
 ```bash
+git checkout master
 make publish
+git checkout develop
 ```
 
-This command enforces:
+This ensures `master` remains a "clean" branch that is only modified via releases.
 *   You must be on `master`.
 *   Working directory must be clean.
 *   Builds the package.

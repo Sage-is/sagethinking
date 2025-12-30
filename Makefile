@@ -23,27 +23,74 @@ clean:
 	rm -rf build/
 	rm -rf *.egg-info
 
-minor_release:
-	# Start a minor release with incremented minor version
-	git flow release start $$(git tag --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1"."$$2+1".0"}') && echo "or use 'make release_finish' to finish the release"
+VERSION_BUMP_SCRIPT=.scripts/bump_version.py
 
-patch_release:
-	# Start a patch release with incremented patch version
-	git flow release start $$(git tag --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1"."$$2"."$$3+1}') && echo "or use 'make release_finish' to finish the release"
+# Helper to get current version
+CURRENT_VERSION=$(shell git describe --tags --abbrev=0 | sed 's/^v//')
 
-major_release:
-	# Start a major release with incremented major version
-	git flow release start $$(git tag --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1+1".0.0"}') && echo "or use 'make release_finish' to finish the release"
+minor_release: check_clean check_master
+	@# Calculate new version
+	$(eval NEW_VERSION := $(shell echo $(CURRENT_VERSION) | awk -F. '{print $$1"."$$2+1".0"}'))
+	@echo "Bumping version: $(CURRENT_VERSION) -> $(NEW_VERSION)"
+	
+	@# Start Git Flow Release
+	git flow release start $(NEW_VERSION)
+	
+	@# Update Files
+	uv run python $(VERSION_BUMP_SCRIPT) --current_version $(CURRENT_VERSION) --new_version $(NEW_VERSION)
+	
+	@# Commit Bump
+	git add pyproject.toml README.md
+	git commit -m "Bump version to $(NEW_VERSION)"
+	
+	@echo "Release branch created and files updated. Verify and run 'make release_finish'"
 
-hotfix:
-	# Start a hotfix with incremented n.n.n.n version (incrementing the fourth number)
-	git flow hotfix start $$(git tag --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1"."$$2"."$$3"."$$4+1}') && echo "or use 'make hotfix_finish' to finish the hotfix"
+patch_release: check_clean check_master
+	@$(eval NEW_VERSION := $(shell echo $(CURRENT_VERSION) | awk -F. '{print $$1"."$$2"."$$3+1}'))
+	@echo "Bumping version: $(CURRENT_VERSION) -> $(NEW_VERSION)"
+	
+	git flow release start $(NEW_VERSION)
+	
+	uv run python $(VERSION_BUMP_SCRIPT) --current_version $(CURRENT_VERSION) --new_version $(NEW_VERSION)
+	
+	git add pyproject.toml README.md
+	git commit -m "Bump version to $(NEW_VERSION)"
+	
+	@echo "Release branch created and files updated. Verify and run 'make release_finish'"
+
+major_release: check_clean check_master
+	@$(eval NEW_VERSION := $(shell echo $(CURRENT_VERSION) | awk -F. '{print $$1+1".0.0"}'))
+	@echo "Bumping version: $(CURRENT_VERSION) -> $(NEW_VERSION)"
+	
+	git flow release start $(NEW_VERSION)
+	
+	uv run python $(VERSION_BUMP_SCRIPT) --current_version $(CURRENT_VERSION) --new_version $(NEW_VERSION)
+	
+	git add pyproject.toml README.md
+	git commit -m "Bump version to $(NEW_VERSION)"
+	
+	@echo "Release branch created and files updated. Verify and run 'make release_finish'"
+
+hotfix: check_clean check_master
+	@$(eval NEW_VERSION := $(shell echo $(CURRENT_VERSION) | awk -F. '{print $$1"."$$2"."$$3"."$$4+1}'))
+	@echo "Starting hotfix for version: $(CURRENT_VERSION) -> $(NEW_VERSION)"
+	
+	git flow hotfix start $(NEW_VERSION)
+	
+	uv run python $(VERSION_BUMP_SCRIPT) --current_version $(CURRENT_VERSION) --new_version $(NEW_VERSION)
+	
+	git add pyproject.toml README.md
+	git commit -m "Bump version to $(NEW_VERSION)"
+	
+	@echo "Hotfix branch created and files updated. Verify and run 'make hotfix_finish'"
 
 release_finish:
-	git flow release finish "$$(git branch --show-current | sed 's/release\///')" && git push origin develop && git push origin master && git push --tags && git checkout master
+	# Finish release and return to develop (Master is write-only!)
+	git flow release finish "$$(git branch --show-current | sed 's/release\///')" && git push origin develop && git push origin master && git push --tags && git checkout develop
 
 hotfix_finish:
-	git flow hotfix finish "$$(git branch --show-current | sed 's/hotfix\///')" && git push origin develop && git push origin master && git push --tags && git checkout master
+	# Finish hotfix and return to develop (Master is write-only!)
+	git flow hotfix finish "$$(git branch --show-current | sed 's/hotfix\///')" && git push origin develop && git push origin master && git push --tags && git checkout develop
 
 things_clean:
 	git clean --exclude=!.env -Xdf
@@ -68,9 +115,10 @@ check_clean:
 check_master:
 	@if [ "$$(git branch --show-current)" != "master" ]; then \
 		echo "Error: You must be on the 'master' branch to publish."; \
+		echo "Tip: git checkout master && make publish && git checkout develop"; \
 		exit 1; \
 	fi
 
 publish: check_clean check_master build check-version
-	@echo "Publishing to PyPI..."
+	@echo "Publishing to PyPI (from master)..."
 	uv publish
