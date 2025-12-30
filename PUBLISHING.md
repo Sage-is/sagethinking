@@ -1,46 +1,60 @@
 # Publishing Guide
 
-This guide describes how to publish new versions of `sagethinking`.
+We follow the **Git-Flow** branching model. This repository contains helper commands in the `Makefile` to streamline this process.
 
 ## Prerequisites
 
-1.  **PyPI Account**: You need an account on [PyPI](https://pypi.org/).
-2.  **API Token**: Generate an API token on PyPI with "Scope" set to "Entire account" (for the first publish) or this specific project.
-3.  **Authentication**: `uv` will look for your token. You can set it via environment variable:
+1.  **Git Flow**: Ensure `git-flow` is initialized (`git flow init -d`).
+2.  **PyPI Token**: Ensure you have `UV_PUBLISH_TOKEN` set.
+
+## Release Workflow
+
+### 1. Start a Release
+Decide on the type of release (patch, minor, or major) and run the corresponding command. This will:
+1.  Check the latest git tag.
+2.  Increment the version.
+3.  Create a new `release/vX.Y.Z` branch.
+
+```bash
+# Choose one:
+make patch_release   # v0.1.0 -> v0.1.1
+make minor_release   # v0.1.0 -> v0.2.0
+make major_release   # v0.1.0 -> v1.0.0
+```
+
+### 2. Prepare the Release
+You are now on the release branch.
+1.  **Update `pyproject.toml`**: Manually update the `version` string to match the release branch version.
+2.  **Commit**: Commit the version bump.
     ```bash
-    export UV_PUBLISH_TOKEN=pypi-YOUR_TOKEN_HERE
+    git add pyproject.toml
+    git commit -m "Bump version to X.Y.Z"
     ```
 
-## Publishing Steps
+### 3. Finish the Release
+Run the finish target to merge changes into `master` and `develop`, and create the git tag.
 
-### 1. Update Version
-Edit `pyproject.toml` and increment the `version` number.
-```toml
-[project]
-version = "0.1.1"  # Increment this
-```
-
-### 2. Build
-Run the build command via Make:
 ```bash
-make build
+make release_finish
 ```
-This will create distribution files in the `dist/` directory.
 
-### 3. Verify
-Check the `dist/` folder content. You should see a `.whl` and a `.tar.gz` file.
+### 4. Publish to PyPI
+Now that you are back on `master` with a clean state and version tag:
 
-### 4. Publish
-Run the publish command:
 ```bash
 make publish
 ```
 
-## Using TestPyPI (Optional but Recommended)
+This command enforces:
+*   You must be on `master`.
+*   Working directory must be clean.
+*   Builds the package.
+*   Uploads to PyPI using `uv`.
 
-For testing releases without affecting the main index:
+## Hotfixes
+For critical bugs on production (`master`):
 
-```bash
-uv publish --publish-url https://test.pypi.org/legacy/
-```
-(You will need a separate account and token for TestPyPI).
+1.  Start hotfix: `make hotfix`
+2.  Fix bug and bump version in `pyproject.toml`.
+3.  Finish hotfix: `make hotfix_finish`
+4.  Publish: `make publish`

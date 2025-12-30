@@ -5,9 +5,11 @@
 
 ## 1. The Philosophy of Sage Thinking
 
-Sage thinking is a library founded on the principle that **language matters**, especially in the design of Large Language Model (LLM) applications. We reject the mechanistic and oppressive terminology of "chaining" "agents" and "tools" in favor of a lexicon that promotes wisdom, collaboration, and natural intelligence.
+Sage thinking enables the creation of **Sage Agents** that plan and organize their thought processes through **Sequences**, making **sage designs and decisions**. This approach reframes the interaction with AI from one of binding and control to one of guidance and cultivation.
 
-Sage thinking aims to facilitate the rapid creation of **Sage Agents** that plan and organize their thought processes through **Sequences**, making **sage designs and decisions**. This approach reframes the interaction with AI from one of binding and control to one of guidance and cultivation.
+Sage thinking is a python library founded on the principle that **language matters**, especially in the design of Large Language Model (LLM) applications. We reject the mechanistic and oppressive terminology of "chaining" "agents" and "tools" in favor of a lexicon that promotes wisdom, collaboration, and natural intelligence.
+
+This library is based on the research papers [1] and [2].
 
 ## 2. Core Components: From Chaining to Cultivation
 

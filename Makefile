@@ -52,6 +52,18 @@ check-version:
 	@echo "Checking if version is updated..."
 	@# Add logic here to check git tags vs current version if desired in future
 
-publish: build check-version
+check_clean:
+	@if [ -n "$$(git status --porcelain)" ]; then \
+		echo "Error: Working directory is not clean. Commit or stash changes first."; \
+		exit 1; \
+	fi
+
+check_master:
+	@if [ "$$(git branch --show-current)" != "master" ]; then \
+		echo "Error: You must be on the 'master' branch to publish."; \
+		exit 1; \
+	fi
+
+publish: check_clean check_master build check-version
 	@echo "Publishing to PyPI..."
 	uv publish

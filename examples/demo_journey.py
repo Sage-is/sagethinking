@@ -33,7 +33,7 @@ def calculate_growth(initial_value: str, rate: str, years: str):
     except Exception as e:
         return f"Error in calculation: {str(e)}"
 
-# 2. Setup the Sage
+# 2. Setup the Sage Agent
 llm = LLM()
 lore = Lore()
 sage = Sage(
