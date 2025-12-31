@@ -16,8 +16,9 @@ class LLM:
     ):
         # 1. Resolve Configuration
         self.api_key = api_key or os.getenv("SAGETHINKING_API_KEY") or os.getenv("OPENAI_API_KEY")
-        self.base_url = base_url or os.getenv("SAGETHINKING_BASE_URL") or "https://api.openai.com/v1"
-        self.model = model or os.getenv("SAGETHINKING_MODEL") or "gpt-4o"
+        self.base_url = base_url or os.getenv("SAGETHINKING_BASE_URL") or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1"
+        self.model = model or os.getenv("SAGETHINKING_MODEL") or os.getenv("LLM_MODEL") or "gpt-4o"
+        self.temperature = float(os.getenv("SAGETHINKING_TEMPERATURE") or os.getenv("LLM_TEMPERATURE") or 0)
 
     def generate(self, system_prompt: str, user_input: str) -> str:
         headers = {
@@ -29,6 +30,7 @@ class LLM:
         # Basic chat completion payload
         payload = {
             "model": self.model,
+            "temperature": self.temperature,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_input}
