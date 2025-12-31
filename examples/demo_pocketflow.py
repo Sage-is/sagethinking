@@ -1,4 +1,4 @@
-from pocketflow_core import Node, Flow
+from sagethinking.pocketflow import Node, Flow
 from sagethinking.core.sage import Sage
 from sagethinking.core.llm import LLM
 from sagethinking.abilities.base import ability
