@@ -1,6 +1,9 @@
 # Apple System
 .DS_Store
 
+# Obsidian workspace and mobile wor
+.obsidian/workspace.json
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
