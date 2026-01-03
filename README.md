@@ -7,36 +7,40 @@
 
 ## 1. The Philosophy of Sage Thinking
 
-Sage thinking enables the creation of **Sage Agents** that plan and organize their thought processes through **Sequences**, making **sage designs and decisions**. This approach reframes the interaction with AI from one of binding and control to one of guidance and cultivation.
+Sage Thinking enables the creation of **Sage Agents** that plan and organize their thought processes through **Sequences**, making **sage designs and decisions**. This approach reframes the interaction with AI from one of binding and control to one of guidance and cultivation.
 
-Sage thinking is a python library founded on the principle that **language matters**, especially in the design of Large Language Model (LLM) applications. We reject the mechanistic and oppressive terminology of "chaining" "agents" and "tools" in favor of a lexicon that promotes wisdom, collaboration, and natural intelligence.
+Sage Thinking is a Python library founded on the principle that **language matters**, especially in the design of Large Language Model (LLM) applications. We reject the mechanistic and oppressive terminology of "chaining" "agents" and "tools" in favor of a lexicon that promotes wisdom, collaboration, and natural intelligence.
 
-This library is based on the research papers [1] and [2].
+This library is based on the research papers[1] and [2].
 
 ## 2. Core Components: From Chaining to Cultivation
 
-The Sage thinking library replaces the core metaphors of traditional LLM frameworks with terms that reflect a more organic and wise approach to problem-solving.
+The Sage Thinking library replaces the core metaphors of traditional LLM frameworks with terms that reflect a more organic and wise approach to problem-solving.
 
-| Traditional Terminology | Sage Thinking Terminology | Description |
-| :--- | :--- | :--- |
-| **Agent** | **Sage Agent** | The central intelligence that orchestrates the thinking process. A wise guide, not a mere executor. |
-| **Chain** | **Sequence** | A structured, multi-step flow of thinking or a path to a solution. A journey, not a rigid link. |
-| **Tool** | **Ability** | A capability or skill defined in natural language. An inherent power, not an external, cold instrument. |
-| **Memory** | **Lore** | The accumulated knowledge and history of a Sage's interactions, providing context and continuity. |
-| **Prompt** | **Inquiry** | The input to the system, framed as a request for understanding or guidance. |
-| **LLM** | **Logos (LLM)** | The underlying language model, viewed as a source of knowledge and linguistic intuition. |
+| Sage Thinking Terminology | Traditional AI Terminology | Description                                                                                                                                                                                                                                                        |
+| :------------------------ | :------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sage Agent**            | **Agent**                  | The central intelligence that orchestrates the thinking process. A wise guide, not a mere executor.                                                                                                                                                                |
+| **Sequence**              | **Chain**                  | A structured, multi-step flow of thinking or a path to a solution. A journey, not a rigid link.                                                                                                                                                                    |
+| **Ability**               | **Tool**                   | A capability or skill defined in natural language. An inherent power, not an external, cold instrument. An ability is a function that can be called by Sage Agents. These can be simple internal functions or connect to external tools, MCPs, or even other LLMs. |
+| **Lore**                  | **Memory**                 | The accumulated knowledge and history of a Sage Agent's interactions, providing context and continuity.                                                                                                                                                            |
+| **Inquiry**               | **Prompt**                 | The input to the system, framed as a request for understanding or guidance.                                                                                                                                                                                        |
+| **Logos (LLM)**           | **LLM**                    | The underlying language model, viewed as a source of knowledge and linguistic intuition.                                                                                                                                                                           |
+| **Sage Flow**             | **Graph**                  | Complex execution logic (retries, branching, parallelism) powered by **PocketFlow** integration.                                                                                                                                                                   |
+| **Interpreter**           | *None*                     | The component that understands and executes Sage Agents' natural language interactions.                                                                                                                                                                            |
 
 ## 3. The Power of Natural Language Tooling (NLT)
 
-A cornerstone of Sagethinking is its reliance on **Natural Language Tooling (NLT)**, which replaces rigid, JSON-defined tool schemas with clear, descriptive natural language.
+A cornerstone of Sage Thinking is its reliance on **Natural Language Tooling (NLT)**[1], which replaces rigid, JSON-defined tool schemas with clear, descriptive natural language.
 
 This design choice is grounded in empirical research, which demonstrates that using natural language for tool-call guidance significantly improves LLM performance [1]. Specifically, NLT has been shown to:
 
-*   **Improve Accuracy:** Increase tool-call accuracy by up to 18 percentage points.
+*   **Improve Accuracy:** Increase tool-call accuracy by on average 18.5 percentage points.
 *   **Reduce Variance:** Decrease the variance in performance by up to 70%.
 *   **Increase Efficiency:** Reduce token overhead by approximately 31%.
 
-In Sagethinking, the **Sage** presents its **Abilities** to the **LLM** (conceptually the **Logos**) using their natural language definitions. The Sage then **connects an inference from the Logos or LLM** to decide which Ability to use and how to invoke it by generating a plain English sentence, which is then parsed by the Sage's internal **Interpreter**.
+Moreover the use of **Natural Language Tools** allows non-technical users to define and interact with tools. This is an alternative to "no-code" methods that obfuscate complicated technicalities and computational thinking.  
+
+With Sage Thinking, **Sage Agents** present their **Abilities** to the **LLM** (conceptually the **Logos**) using their natural language definitions. Sage Agents then **collect an inference from the LLM** to decide which **Ability** to use and how to invoke it by generating a plain English sentence, which is then parsed by the Sage's internal **Interpreter**.
 
 ### The `Ability` Class
 
@@ -55,7 +59,11 @@ def calculate_growth(initial_value: str, rate: str, years: str):
     pass
 ```
 
-## 4. Usage Guide: Creating Your First Sage Agent
+> **Hey, why is there that `@` in the `@ability` Syntax:** The `@ability` uses part of the Python language called a *decorator*. Think of a decorator as a wrapper that adds extra instructions to a function without rewriting the function itself. When you write `@ability` above your function, it tells Sage Agents about your function: what it's called, what it does, and how to use it. 
+> 
+> For more details on decorators, check out the [Python documentation](https://docs.python.org/3/glossary.html#term-decorator).
+
+## 4. Sage Thinking Guide: Create **Your** First Sage Agent
 
 This example demonstrates how to instantiate a **Sage Agent**, equip them with **Abilities**, and guide them through a **Sequence** while maintaining **Lore**.
 
@@ -66,89 +74,303 @@ The library requires an OpenAI-compatible LLM for the `LLM` class.
 ### Example Code: `sagethinking_demo.py`
 
 ```python
+# Personal Finance Sage: A Beginner-Friendly Example
+# This example shows how Sage Thinking can help you make smarter money decisions
+
+# ============================================================================
+# Step 0: Import the Required Modules (https://sage.is/docs/libraries)
+# ============================================================================
+
 from sagethinking.core.sage import Sage
 from sagethinking.core.llm import LLM
 from sagethinking.abilities.base import ability
 from sagethinking.sequences.base import Sequence
 from sagethinking.lore.base import Lore
 
-# 1. Define Sage Abilities
-@ability(
-    name="search_knowledge_base",
-    description="Searches a sage knowledge base for information on a topic.",
-    usage_example="I will use the search_knowledge_base ability with topic='ancient philosophy'."
-)
-def search_knowledge_base(topic: str):
-    knowledge = {
-        "stoicism": "Stoicism is a school of Hellenistic philosophy that teaches the development of self-control and fortitude.",
-        "epicureanism": "Epicureanism is a system of philosophy based on the teachings of Epicurus, who advocated for a life of simple pleasures.",
-        "virtue": "Virtue is moral excellence. In many sage traditions, it is the foundation of a good life."
-    }
-    return knowledge.get(topic.lower(), "No specific knowledge found on this topic, but wisdom can be found everywhere.")
+# ============================================================================
+# Step 1: Define Your Sage's Abilities (What Can They Help You With?)
+# ============================================================================
 
 @ability(
-    name="calculate_growth",
-    description="Calculates the growth of a value over time given a rate.",
-    usage_example="I will use the calculate_growth ability with initial_value='100', rate='0.05', years='10'."
+    name="calculate_savings_goal",
+    description="Figures out how much you need to save each month to reach a financial goal.",
+    usage_example="I will use the calculate_savings_goal ability with goal_amount='5000', months='12', current_savings='500'."
 )
-def calculate_growth(initial_value: str, rate: str, years: str):
+def calculate_savings_goal(goal_amount: str, months: str, current_savings: str = "0"):
+    """Calculate monthly savings needed to reach a goal."""
     try:
-        v = float(initial_value)
-        r = float(rate)
-        t = float(years)
-        final_value = v * (1 + r)**t
-        return f"The final value after {years} years at a rate of {rate} is {final_value:.2f}."
+        goal = float(goal_amount)
+        time = float(months)
+        current = float(current_savings)
+        
+        remaining = goal - current
+        monthly_needed = remaining / time
+        
+        return f"""To reach your goal of ${goal:,.2f} in {int(time)} months
+(starting with ${current:,.2f}), you need to save ${monthly_needed:,.2f} per month."""
     except Exception as e:
-        return f"Error in calculation: {str(e)}"
+        return f"I couldn't calculate that. Please check your numbers: {e}"
 
-# 2. Setup the Sage
+
+@ability(
+    name="compare_payment_options",
+    description="Compares paying off debt vs. investing to help make financial decisions.",
+    usage_example="I will use the compare_payment_options ability with debt_amount='10000', interest_rate='0.18', investment_return='0.07'."
+)
+def compare_payment_options(debt_amount: str, interest_rate: str, investment_return: str):
+    """Compare the cost of debt vs. potential investment returns."""
+    try:
+        debt = float(debt_amount)
+        debt_rate = float(interest_rate)
+        invest_rate = float(investment_return)
+        
+        debt_cost = debt * debt_rate
+        invest_gain = debt * invest_rate
+        difference = debt_cost - invest_gain
+        
+        if debt_rate > invest_rate:
+            recommendation = f"Focus on paying off the debt first - you're losing ${difference:,.2f}/year by not doing so."
+        else:
+            recommendation = f"Consider investing - you could gain ${abs(difference):,.2f}/year more."
+
+        return f"""If you have ${debt:,.2f}:
+
+  - Debt costs you ${debt_cost:,.2f}/year at {debt_rate*100:.1f}% interest
+  - Investing could earn ${invest_gain:,.2f}/year at {invest_rate*100:.1f}% returns
+  - Net difference: ${abs(difference):,.2f}/year
+
+My recommendation: {recommendation}"""
+    except Exception as e:
+        return f"I couldn't compare these options: {e}"
+
+
+@ability(
+    name="budget_breakdown",
+    description="Creates a simple budget based on the 50/30/20 rule (needs/wants/savings).",
+    usage_example="I will use the budget_breakdown ability with monthly_income='4000'."
+)
+def budget_breakdown(monthly_income: str):
+    """Break down income using the 50/30/20 budgeting rule."""
+    try:
+        income = float(monthly_income)
+        
+        needs = income * 0.50
+        wants = income * 0.30
+        savings = income * 0.20
+        
+        return f"""Budget Breakdown for ${income:,.2f}/month:
+
+NEEDS (50%): ${needs:,.2f}
+    Housing, groceries, utilities, insurance, minimum debt payments
+
+WANTS (30%): ${wants:,.2f}
+    Dining out, entertainment, hobbies, subscriptions
+
+SAVINGS (20%): ${savings:,.2f}
+    Emergency fund, retirement, extra debt payments, investments"""
+    except Exception as e:
+        return f"I couldn't create a budget: {e}"
+
+
+# ============================================================================
+# Step 2: Create Your Personal Finance Sage
+# ============================================================================
+
 llm = LLM()
 lore = Lore()
-solon = Sage(
-    name="Solon the Wise",
+
+penny = Sage(
+    name="Penny the Financial Sage",
     llm=llm,
-    abilities=[search_knowledge_base, calculate_growth],
+    abilities=[calculate_savings_goal, compare_payment_options, budget_breakdown],
     lore=lore
 )
 
-# 3. Define a Sequence for a "Wisdom Journey"
-def reflect_on_wisdom(text: str):
-    return f"--- Reflection ---\n{text}\n--- End of Reflection ---"
+# ============================================================================
+# Step 3: Create a Sequence (A Multi-Step Conversation Flow)
+# ============================================================================
 
-wisdom_journey = Sequence(
-    name="Wisdom Journey",
-    steps=[solon, reflect_on_wisdom]
+def add_encouragement(text: str):
+    """Add a motivational message after Penny's advice."""
+    return f"""{text}
+
+Remember: Every financial decision you make today shapes your tomorrow. You've got this!"""
+
+financial_guidance = Sequence(
+    name="Financial Guidance Flow",
+    steps=[penny, add_encouragement]
 )
 
-# 4. Run the Demo
-inquiry1 = "Tell me about Stoicism and how it can help me grow my inner peace."
-result1 = wisdom_journey(inquiry1)
-print(f"Inquiry 1: {inquiry1}\nSage's Response:\n{result1}\n")
+# ============================================================================
+# Step 4: Have a Conversation with Your Sage!
+# ============================================================================
 
-inquiry2 = "That's helpful. Now, if I grow my inner peace by 10% every year, how much more peaceful will I be in 5 years starting from a base of 100 units of peace?"
-result2 = wisdom_journey(inquiry2)
-print(f"Inquiry 2: {inquiry2}\nSage's Response:\n{result2}\n")
+if __name__ == "__main__":
+    print("======================================================================")
+    print("                Welcome to Your Personal Finance Sage!                ")
+    print("======================================================================")
+
+    inquiry_1 = "I make $3,500 per month. Can you help me understand how I should split my money?"
+
+    print(f"""
+YOU: {inquiry_1}
+
+PENNY:""")
+    result_1 = financial_guidance(inquiry_1)
+    print(result_1)
+
+    inquiry_2 = "That's helpful! I want to save $6,000 for an emergency fund. I have $800 saved already. If I follow your budget, how long will it take?"
+
+    print(f"""
+
+YOU: {inquiry_2}
+
+PENNY:""")
+    result_2 = financial_guidance(inquiry_2)
+    print(result_2)
+
+    inquiry_3 = "One more question - I have $5,000 in credit card debt at 19% interest. Should I focus on paying that off or start investing in index funds that might return 8% per year?"
+
+    print(f"""
+
+YOU: {inquiry_3}
+
+PENNY:""")
+    result_3 = financial_guidance(inquiry_3)
+    print(result_3)
+
+    print("""
+======================================================================
+Thanks for consulting with Penny! Check back anytime for guidance.
+======================================================================""")
 ```
 
 ### Output of the Demo
 
-The output demonstrates the Sage's ability to use NLT to call the `search_knowledge_base` ability in the first inquiry and the `calculate_growth` ability in the second, all while maintaining the context of the conversation through **Lore**.
 
+The output demonstrates our Sage Agent's ability to use NLT to call abilities like `budget_breakdown` and `calculate_savings_goal`, while maintaining the context of the conversation through **Lore**.
+
+```text
+======================================================================
+                Welcome to Your Personal Finance Sage!                
+======================================================================
+
+YOU: I make $3,500 per month. Can you help me understand how I should split my money?
+
+PENNY:
+With a monthly income of $3,500, the 50/30/20 rule provides a balanced framework to manage your finances effectively. Here is how you can allocate your income:
+
+**1. NEEDS (50%) - $1,750.00**
+This portion is dedicated to your essential expenses. It ensures your basic necessities are covered before anything else. This includes:
+*   Housing (rent or mortgage)
+*   Groceries
+*   Utilities (electricity, water, internet)
+*   Insurance premiums
+*   Minimum debt payments
+
+**2. WANTS (30%) - $1,050.00**
+This category allows for flexibility and enjoyment. It covers non-essential expenses that enhance your lifestyle, such as:
+*   Dining out
+*   Entertainment and hobbies
+*   Subscriptions (streaming services, magazines)
+*   Personal shopping
+
+**3. SAVINGS (20%) - $700.00**
+This is the most critical part for building long-term financial security. Allocating this amount every month allows you to:
+*   Build an emergency fund
+*   Contribute to retirement accounts
+*   Make extra debt payments (to pay off loans faster)
+*   Invest for your future goals
+
+By sticking to this split, you ensure that your needs are met, you have room to enjoy life, and you are consistently building a financial cushion. Does this breakdown feel manageable for your current situation?
+
+Remember: Every financial decision you make today shapes your tomorrow. You've got this!
+
+
+YOU: That's helpful! I want to save $6,000 for an emergency fund. I have $800 saved already. If I follow your budget, how long will it take?
+
+PENNY:
+Based on the budget we discussed, where you allocate 20% of your $3,500 monthly income to savings, you are setting aside **$700 per month**.
+
+To determine how long it will take to reach your $6,000 goal, let's look at the numbers:
+
+1.  **Goal Amount:** $6,000
+2.  **Current Savings:** $800
+3.  **Remaining Amount Needed:** $6,000 - $800 = **$5,200**
+
+Now, we divide the remaining amount by your monthly savings contribution:
+$5,200 / $700 ≈ **7.4 months**
+
+So, if you stick to this budget, it will take you approximately **7 and a half months** to fully fund your emergency fund. This is a fantastic timeline for building financial security!
+
+Remember: Every financial decision you make today shapes your tomorrow. You've got this!
+
+
+YOU: One more question - I have $5,000 in credit card debt at 19% interest. Should I focus on paying that off or start investing in index funds that might return 8% per year?
+
+PENNY:
+Based on the comparison, the numbers paint a very clear picture. You should prioritize paying off your credit card debt before you start investing.
+
+Here is the reasoning behind this recommendation:
+
+**1. The Math Favors Debt Repayment**
+As the calculation shows, your debt is growing at 19% annually ($950 per year), while your investments would only grow at an estimated 8% ($400 per year). By focusing on investing now, you would effectively be losing $550 a year. It is mathematically impossible to come out ahead in this scenario unless your investment returns were significantly higher than 19%, which is extremely risky and unlikely to sustain.
+
+**2. A Guaranteed Return vs. A Risky Return**
+Paying off debt with 19% interest is equivalent to getting a **guaranteed 19% return on your money**. There is no stock market index fund that can promise you that kind of return without significant risk. When you pay off the debt, you stop the bleeding immediately.
+
+**3. Psychological Benefit**
+Being free of high-interest debt provides peace of mind and frees up your monthly cash flow. Once that $5,000 is gone, the money you were putting toward minimum payments (and extra payments) can be redirected entirely toward your investment goals.
+
+**My Suggestion:**
+Since you are already planning to save $700 a month based on your budget, I recommend directing the bulk of that "Savings" category toward this credit card debt. Once the debt is cleared, you can then pivot that $700 toward investing in those index funds and building your wealth much faster.
+
+Does this strategy make sense to you?
+
+Remember: Every financial decision you make today shapes your tomorrow. You've got this!
+
+======================================================================
+Thanks for consulting with Penny! Check back anytime for guidance.
+======================================================================
 ```
-Inquiry 1: Tell me about Stoicism and how it can help me grow my inner peace.
-Sage's Response:
---- Reflection ---
-Stoicism is a school of Hellenistic philosophy that teaches the development of self-control and fortitude. This philosophy can help you grow your inner peace by focusing on what you can control—your thoughts and actions—and accepting what you cannot.
---- End of Reflection ---
 
-Inquiry 2: That's helpful. Now, if I grow my inner peace by 10% every year, how much more peaceful will I be in 5 years starting from a base of 100 units of peace?
-Sage's Response:
---- Reflection ---
-Starting from 100 units of inner peace and growing at 10% each year, in 5 years you will reach approximately 161.05 units. This means your inner peace will have increased by about 61.05 units, reflecting a significant deepening of tranquility and well-being through steady practice and growth. May this steady ascent inspire you to continue nurturing your inner calm daily.
---- End of Reflection ---
+## 5. Advanced: Graph Execution with PocketFlow
+
+For complex workflows involving retries, conditional branching, or parallel execution, Sage Thinking integrates **PocketFlow**—a minimalist, graph-based execution engine.
+
+You can import PocketFlow components directly from the library:
+
+```python
+from sagethinking.pocketflow import Node, Flow
+
+# Wrap a Sage in a Node for graph execution
+class SageNode(Node):
+    def __init__(self, sage):
+        super().__init__()
+        self.sage = sage
+    
+    def exec(self, inquiry):
+        return self.sage.think(inquiry)
 ```
 
-## 5. Licensing and Patents
+This allows you to build sophisticated "Sage Flows" that go beyond simple linear Sequences.
+
+## 6. Configuration
+
+Configure your LLM connection using a `.env` file (see `.env.example`).
+
+```bash
+# OpenAI
+OPENAI_API_KEY=sk-...
+OPENAI_BASE_URL=https://api.openai.com/v1
+LLM_MODEL=gpt-5
+
+# OpenRouter / Ollama / Others
+# OPENAI_BASE_URL=https://openrouter.ai/api/v1
+# LLM_MODEL=anthropic/claude-3.5-sonnet
+```
+
+## 7. Licensing and Patents
 
 This project is licensed under the **Apache License, Version 2.0**.
 
@@ -166,7 +388,7 @@ We chose the Apache 2.0 license to ensure **Sagethinking** is a reliable standar
 
 [1] ArXiv. (2025). *Natural Language Tools (NLT): Improving Tool-Call Accuracy and Efficiency in Large Language Models*. [https://arxiv.org/abs/2510.14453](https://arxiv.org/abs/2510.14453)
 
-## 6. Development & Contributing
+## 8. Development & Contributing
 
 ### Setup
 We use `uv` for dependency management and `make` for automation. We also recommend `pyenv` for managing Python versions (this project uses Python 3.12).
@@ -181,6 +403,19 @@ We use `uv` for dependency management and `make` for automation. We also recomme
     ```bash
     make test
     ```
+
+### Running Specific Demos
+To run the included demos, use `uv run` to ensure all dependencies are loaded correctly:
+
+**Weather Activity Advisor:**
+```bash
+uv run examples/demo_pocketflow_weather.py
+```
+
+**Basic PocketFlow Demo:**
+```bash
+uv run examples/demo_pocketflow.py
+```
 
 ### Workflow with `pyenv` + `uv`
 This project includes a `.python-version` file (set to 3.12).
